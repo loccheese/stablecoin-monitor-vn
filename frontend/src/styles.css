@@ -200,11 +200,6 @@ a.sm-coin { display: flex; }
 .sm-top-actions { margin-left: auto; align-self: center; display: flex; align-items: center; gap: 8px; }
 
 /* trang tổng quan */
-.sm-counts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 500; }
-.sm-counts span { display: inline-flex; align-items: center; gap: 8px; }
-.sm-counts span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
-.sm-counts [data-level="1"]::before { background: var(--watch); }
-.sm-counts [data-level="2"]::before { background: var(--alarm); }
 .sm-table { width: 100%; margin-top: 16px; border-collapse: separate; border-spacing: 0; }
 .sm-table th { font-size: 12px; font-weight: 500; color: var(--muted); text-align: left; padding: 0 16px 10px; }
 .sm-table td { padding: 14px 16px; vertical-align: middle; }
@@ -258,7 +253,6 @@ a.sm-coin { display: flex; }
 .sm-now[data-off] i { background: var(--alarm); }
 .sm-now-warn { margin-top: 14px; padding: 10px 14px; border-radius: 14px; font-weight: 500; color: var(--ink); background: color-mix(in srgb, var(--alarm) 14%, transparent); }
 .sm-now-flag { margin-top: 2px; font-weight: 600; color: var(--alarm); }
-.sm-legend-note { flex-basis: 100%; order: 3; }
 .sm-link { text-decoration: underline; text-underline-offset: 2px; }
 
 /* tiền của tôi */
@@ -353,17 +347,20 @@ a.sm-coin { display: flex; }
 .sm-money-out { border-top: 0; padding-top: 0; }
 
 /* Tổng quan kiểu Binance Markets */
-.sm-hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.sm-hl-card { padding: 16px 20px 10px; border-radius: 12px; background: var(--surface); }
-.sm-hl-card h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.sm-hl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; align-items: center; gap: 12px; min-height: 40px; color: inherit; text-decoration: none; font-size: 14px; }
-.sm-hl-row > :last-child { text-align: right; }
-.sm-hl-row:hover b { color: var(--gold); }
-.sm-hl-row:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+/* Dải cảnh báo kiểu thanh thông báo của sàn: một dòng, chỉ nêu đồng cần chú ý */
+.sm-alerts { display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap; min-height: 44px; padding: 8px 16px; border-radius: 10px; background: color-mix(in srgb, var(--watch) 9%, var(--surface)); font-size: 14px; }
+.sm-alerts[data-calm] { background: var(--surface); color: var(--muted); }
+.sm-alerts p { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.sm-alerts a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: inherit; text-decoration: none; }
+.sm-alerts a:hover b { color: var(--gold); }
+.sm-alerts a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.sm-alerts .sm-avatar { width: 20px; height: 20px; font-size: 10px; }
+.sm-alert-why { color: var(--muted); }
+.sm-alerts + .sm-sec { margin-top: -24px; }
+.sm-tabs + .sm-fine { margin: 12px 0 0; }
 .sm-name { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .sm-name .sm-fine { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sm-avatar { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); font: 700 12px var(--sans); letter-spacing: -.02em; }
-.sm-hl .sm-avatar { width: 22px; height: 22px; font-size: 11px; }
 .sm-chg, .sm-dev { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sm-chg[data-dir="up"] { color: var(--good); }
 .sm-chg[data-dir="down"], .sm-dev[data-off] { color: var(--alarm); }
@@ -372,20 +369,16 @@ a.sm-coin { display: flex; }
 .sm-tabs button:hover, .sm-tabs button[aria-pressed="true"] { color: var(--ink); }
 .sm-tabs button[aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 20px; height: 3px; margin-left: -10px; border-radius: 3px; background: var(--gold); }
 .sm-tabs button:focus-visible { outline: 2px solid var(--good); outline-offset: -2px; border-radius: 6px; }
-.sm-tabs + .sm-counts { margin-top: 14px; font-weight: 500; }
 .sm-th { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .sm-th span { font-size: 9px; opacity: .55; }
 .sm-th:hover, th[aria-sort] .sm-th { color: var(--ink); }
 th[aria-sort] .sm-th span { opacity: 1; color: var(--gold); }
 .sm-th:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 860px) { /* sau phần Binance để đè đúng thứ tự */
-  .sm-hl { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .sm-hl-card { scroll-snap-align: start; }
   .sm-name .sm-fine { display: none; }
   .sm-dev { display: inline-block; min-width: 76px; padding: 6px 10px; border-radius: 8px; text-align: center; color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
   .sm-dev[data-off] { color: var(--alarm); background: color-mix(in srgb, var(--alarm) 14%, transparent); }
 }
-.sm-counts .sm-legend-note::before { display: none; }
 .sm-dev[data-na] { color: var(--muted) !important; background: none !important; }
 
 /* Trang stablecoin: nghiêng nhẹ về trang giá coin của Binance */
@@ -404,13 +397,10 @@ th[aria-sort] .sm-th span { opacity: 1; color: var(--gold); }
 }
 
 /* Khung: nền gần trong suốt + viền mảnh (nền sáng vẫn là thẻ trắng) */
-.sm-status, .sm-pick, .sm-defs-card, .sm-top-card, .sm-ev, .sm-helper, .sm-hl-card, .sm-error, .sm-source { background: var(--card); border: 1px solid var(--card-line); }
+.sm-status, .sm-pick, .sm-defs-card, .sm-top-card, .sm-ev, .sm-helper, .sm-error, .sm-source { background: var(--card); border: 1px solid var(--card-line); }
 .sm-ev:hover { border-color: var(--muted); }
 .sm-name b { font-weight: 600; }
-.sm-hl-card h2 span { font-weight: 400; }
 .sm-table td { padding-top: 12px; padding-bottom: 12px; }
-.sm-tabs + .sm-counts { margin-top: 18px; }
-.sm-counts + .sm-table { margin-top: 20px; }
 .sm-spark .sm-ref { opacity: .35; }
 .sm-logo { object-fit: cover; background: none; }
 .sm-th { white-space: nowrap; }
@@ -523,6 +513,7 @@ th[aria-sort] .sm-th span { opacity: 1; color: var(--gold); }
 .sm-coin small { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sm-flag { width: 6px; height: 6px; border-radius: 50%; background: var(--watch); }
 .sm-flag[data-level="2"] { background: var(--alarm); }
+.sm-flag[data-level="0"] { background: var(--good); }
 @media (max-width: 860px) {
   .sm-coin::before { left: 50%; top: auto; bottom: 4px; width: 18px; height: 2px; margin: 0 0 0 -9px; } /* hàng ngang: vạch nằm dưới chữ */
   .sm-coin:hover { transform: none; }

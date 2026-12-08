@@ -502,17 +502,12 @@ function Overview({ rows, live, simple = false }: { rows: OverviewRow[]; live: L
     const d = typeof x === 'string' ? x.localeCompare(y as string) : x - (y as number)
     return sort.desc ? -d : d
   }), [data, tab, sort]) // eslint-disable-line react-hooks/exhaustive-deps
-  const top = (key: (r: (typeof data)[number]) => number | null | undefined, dir: 1 | -1) =>
-    data.filter((r) => key(r) != null && dir * (key(r) as number) > 0).sort((a, b) => dir * ((key(b) as number) - (key(a) as number))).slice(0, 3)
   const hasLive = Object.keys(live).length > 0
-  const cards = [
-    { title: 'Lệch peg nhiều nhất', when: hasLive ? 'giá hiện tại' : 'giá chốt ngày', rows: top((r) => r.dev, 1), v: (r: (typeof data)[number]) => <span className="sm-dev" data-off={r.dev != null && r.dev > LIVE_OFF || undefined}>{fmtPct(r.sdev, true)}</span> },
-    { title: 'Nguồn cung tăng mạnh', when: '1 ngày', rows: top((r) => r.supply_change_pct, 1), v: (r: (typeof data)[number]) => <Change v={r.supply_change_pct} /> },
-    { title: 'Nguồn cung giảm mạnh', when: '1 ngày', rows: top((r) => r.supply_change_pct, -1), v: (r: (typeof data)[number]) => <Change v={r.supply_change_pct} /> },
-  ]
-  const count = (lv: Level) => rows.filter((r) => r.level === lv).length
-  const head = (col: Col, label: string, cls = '') => (
-    <th className={cls} aria-sort={sort.col === col ? (sort.desc ? 'descending' : 'ascending') : undefined}>
+  // Kiểu thanh thông báo của sàn: chỉ nêu đồng cần chú ý, nặng nhất trước; ổn hết thì một dòng
+  const alerts = data.filter((r) => (r.level ?? 0) > 0 || (r.dev != null && r.dev > LIVE_OFF))
+    .sort((a, b) => (b.level ?? 0) - (a.level ?? 0) || (b.dev ?? 0) - (a.dev ?? 0))
+  const head = (col: Col, label: string, cls = '', tip?: string) => (
+    <th className={cls} title={tip} aria-sort={sort.col === col ? (sort.desc ? 'descending' : 'ascending') : undefined}>
       <button className="sm-th" onClick={() => scene(() => setSort({ col, desc: sort.col === col ? !sort.desc : col !== 'symbol' }), 'filter')}>
         {label}<span aria-hidden="true">{sort.col === col ? (sort.desc ? '▼' : '▲') : '↕'}</span>
       </button>
@@ -521,21 +516,20 @@ function Overview({ rows, live, simple = false }: { rows: OverviewRow[]; live: L
 
   return (
     <div className="sm-view">
-      {!simple && <section className="sm-hl" aria-label="Nổi bật">
-        {cards.map((c) => (
-          <div className="sm-hl-card" key={c.title}>
-            <h2>{c.title} <span>· {c.when}</span></h2>
-            {c.rows.length === 0 && <p className="sm-fine">Chưa có dữ liệu</p>}
-            {c.rows.map((r) => (
-              <a key={r.id} href={`#/coin/${r.id}`} className="sm-hl-row">
-                <span className="sm-name"><Avatar symbol={r.symbol} image={r.now?.image} /><b>{r.symbol}</b></span>
-                <span className="sm-num">{r.price != null ? fmtPrice(r.price, 4, symOf(r.peg)) : '—'}</span>
-                {c.v(r)}
-              </a>
-            ))}
-          </div>
-        ))}
-      </section>}
+      {!simple && (
+        <section className="sm-alerts" aria-label="Cảnh báo" data-calm={alerts.length === 0 || undefined}>
+          {alerts.length === 0
+            ? <p><i className="sm-flag" data-level="0" aria-hidden="true" />{rows.length}/{rows.length} stablecoin đang giữ peg</p>
+            : alerts.slice(0, 3).map((r) => (
+                <a key={r.id} href={`#/coin/${r.id}`}>
+                  <span className="sm-led-lv" data-level={r.level || 1}>{r.level ? LEVELS[r.level].label : 'Giá đang lệch'}</span>
+                  <Avatar symbol={r.symbol} image={r.now?.image} /><b>{r.symbol}</b>
+                  <span className="sm-alert-why">{r.level ? r.reason?.split(' · ')[0] : `Lệch ${fmtPct(r.sdev, true)} khỏi peg`}</span>
+                </a>
+              ))}
+          {alerts.length > 3 && <span className="sm-fine">+{alerts.length - 3} đồng khác</span>}
+        </section>
+      )}
 
       <section className="sm-sec">
         {!simple && <div className="sm-tabs" role="group" aria-label="Lọc theo cơ chế">
@@ -543,18 +537,13 @@ function Overview({ rows, live, simple = false }: { rows: OverviewRow[]; live: L
             <button key={t.v} aria-pressed={tab === t.v} onClick={() => scene(() => setTab(t.v), 'filter')}>{t.label}</button>
           ))}
         </div>}
-        <p className="sm-counts sm-fine">
-          <span data-level="0" className="sm-tip-word" title="Không mô hình nào ghi nhận bất thường trên dữ liệu ngày gần nhất">{count(0)} Ổn định</span>
-          <span data-level="1" className="sm-tip-word" title="1/2 mô hình phát hiện biến động bất thường">{count(1)} Theo dõi</span>
-          <span data-level="2" className="sm-tip-word" title="Cả 2 mô hình đều ghi nhận bất thường">{count(2)} Báo động</span>
-          <span className="sm-legend-note">{hasLive ? 'Giá cập nhật mỗi phút' : 'Chưa có giá trực tiếp, đang dùng giá chốt ngày'}</span>
-        </p>
+        {!hasLive && <p className="sm-fine">Chưa có giá trực tiếp, đang dùng giá chốt ngày.</p>}
         <div className="sm-table-wrap">
         <table className="sm-table" id="ledger">
           <thead>
             <tr>
               {head('symbol', 'Tên')}{head('price', 'Giá hiện tại', 'sm-r')}{head('dev', 'Độ lệch peg', 'sm-r')}
-              {head('change', 'Cung 1 ngày', 'sm-r sm-wide')}{head('supply', 'Nguồn cung', 'sm-r sm-wide')}{head('volume', 'KL 24h', 'sm-r sm-wide')}
+              {head('change', 'Cung 1 ngày', 'sm-r sm-wide')}{head('supply', 'Nguồn cung', 'sm-r sm-wide', 'Vốn hóa = số token lưu hành × giá. Đồng đã sụp hẳn (DefiLlama ngừng định giá) không được tính.')}{head('volume', 'KL 24h', 'sm-r sm-wide')}
               <th className="sm-r sm-wide sm-spark-col">30 ngày</th>{head('level', 'Trạng thái', 'sm-r sm-wide')}
             </tr>
           </thead>
@@ -576,7 +565,7 @@ function Overview({ rows, live, simple = false }: { rows: OverviewRow[]; live: L
                 <td className="sm-r sm-wide">
                   {r.level === null
                     ? <span className="sm-fine" title={r.error}>Không tải được</span>
-                    : <span className="sm-led-lv" data-level={r.level}><LevelIcon level={r.level} />{LEVELS[r.level].label}</span>}
+                    : r.level > 0 && <span className="sm-led-lv" data-level={r.level}><LevelIcon level={r.level} />{LEVELS[r.level].label}</span>}
                   {r.now && devOf(r.now.price) > LIVE_OFF && r.level === 0 && <small className="sm-now-flag sm-block">Giá đang lệch</small>}
                 </td>
               </tr>
@@ -830,7 +819,7 @@ export default function App() {
           {coins?.map((c) => (
             <a key={c.id} href={`#/coin/${c.id}`} className="sm-coin" aria-current={c.id === sel ? 'page' : undefined}>
               <span className="sm-coin-name"><Avatar symbol={c.symbol} image={live[c.id]?.image} />{c.symbol}</span>
-              <small>{flagOf(c.id) && <i className="sm-flag" data-level={flagOf(c.id)!.level} role="img" aria-label={flagOf(c.id)!.label} title={flagOf(c.id)!.label} />}{fmtSupply(c.supply)}</small>
+              {flagOf(c.id) && <i className="sm-flag" data-level={flagOf(c.id)!.level} role="img" aria-label={flagOf(c.id)!.label} title={flagOf(c.id)!.label} />}
             </a>
           ))}
         </nav>
@@ -849,7 +838,7 @@ export default function App() {
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5" /></svg>
-            <span>Giá: <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer"><b>CoinGecko</b></a> · 1 phút</span>
+            <span>Giá: <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer"><b>CoinGecko</b></a></span>
           </li>
         </ul>
       </aside>
@@ -857,7 +846,6 @@ export default function App() {
       <main className="sm-main" id="main" tabIndex={-1} aria-busy={loading}>
         <header className={route.page === 'replays' ? 'sm-top sm-top-light' : 'sm-top'}>
           <h1 ref={h1} tabIndex={-1}>{route.page === 'coin' && current && <Avatar symbol={current.coin.symbol} image={live[current.coin.id]?.image} />}{heading}</h1>
-          {route.page === 'overview' && <span className="sm-fine" title="Vốn hóa = số token lưu hành × giá. Đồng đã sụp hẳn (DefiLlama ngừng định giá) không được tính.">15 stablecoin neo USD lớn nhất theo vốn hóa</span>}
           {route.page === 'coin' && current && <span className="sm-fine">{current.coin.name} · dữ liệu ngày {fmtDate(current.latest.date)}</span>}
           {route.page === 'replay' && <span className="sm-fine">Dòng thời gian</span>}
           {route.page === 'replays' && <span className="sm-fine">{String(EVENTS.length).padStart(2, '0')} sự kiện depeg</span>}
@@ -867,7 +855,7 @@ export default function App() {
             {csv && (
               <button className="sm-pill-btn" onClick={csv}
                 title={route.page === 'overview' ? '15 hàng: trạng thái hôm nay của mỗi stablecoin' : `Mỗi ngày một hàng, ${current?.history.length ?? ''} ngày`}>
-                {route.page === 'overview' ? `Tải CSV · ${overview?.length ?? 15} stablecoin` : `Tải CSV · ${current?.history.length ?? ''} ngày`}
+                Tải CSV
               </button>
             )}
             {themeButton}

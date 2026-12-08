@@ -1,5 +1,7 @@
 """API cho giao diện React. Chạy: python -m uvicorn api:app --reload  (mặc định cổng 8000)"""
 import time
+
+import requests
 from concurrent.futures import ThreadPoolExecutor
 
 from fastapi import FastAPI, HTTPException, Query
@@ -118,6 +120,19 @@ def coin_contracts(coin_id: int):
     except Exception:  # noqa: BLE001 — nguồn phụ: lỗi thì giao diện ẩn thẻ địa chỉ
         return []
 
+
+
+@app.get("/api/health")
+def health():
+    """Chẩn đoán nguồn dữ liệu khi deploy: có key CoinGecko không (không in key) và CoinGecko trả lời gì."""
+    import data
+    try:
+        r = requests.get("https://api.coingecko.com/api/v3/ping", timeout=15,
+                         headers={"x-cg-demo-api-key": data.CG_KEY} if data.CG_KEY else None)
+        gecko = {"status": r.status_code, "body": r.text[:200]}
+    except Exception as e:  # noqa: BLE001 — chỉ để báo lỗi ra ngoài
+        gecko = {"error": str(e)[:200]}
+    return {"coingecko_key_set": bool(data.CG_KEY), "coingecko": gecko}
 
 # Khi deploy: backend phục vụ luôn giao diện đã build (frontend/dist), một địa chỉ cho cả hai.
 # Đặt sau mọi route /api để không che API. Lúc phát triển chưa build thì bỏ qua (dùng Vite ở cổng 5173).

@@ -13,6 +13,9 @@ import requests
 BASE = "https://stablecoins.llama.fi"
 TTL = 3600
 OFFLINE = os.getenv("OFFLINE") == "1"
+# CoinGecko chặn gần hết yêu cầu không có key từ IP máy chủ đám mây (Render…). Key Demo miễn phí:
+# coingecko.com/en/api → đặt vào biến môi trường COINGECKO_API_KEY. Chạy ở máy nhà thì không cần.
+CG_KEY = os.getenv("COINGECKO_API_KEY", "").strip()
 OFFLINE_CSV = Path(__file__).with_name("usdc_2022-12_2023-06.csv")
 _cache: dict = {}
 
@@ -22,7 +25,8 @@ def _get(path: str, ttl: int = TTL, base: str = BASE, as_text: bool = False, **p
     hit = _cache.get(key)
     if hit and time.time() - hit[0] < ttl:
         return hit[1]
-    resp = requests.get(f"{base}{path}", params=params, timeout=60)
+    headers = {"x-cg-demo-api-key": CG_KEY} if CG_KEY and "coingecko.com" in base else None
+    resp = requests.get(f"{base}{path}", params=params, headers=headers, timeout=60)
     resp.raise_for_status()
     data = resp.text if as_text else resp.json()
     _cache[key] = (time.time(), data)

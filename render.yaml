@@ -5,3 +5,6 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /api/coins
+    envVars:
+      - key: COINGECKO_API_KEY # key Demo miễn phí của CoinGecko, nhập trong Render (không lưu trong repo)
+        sync: false

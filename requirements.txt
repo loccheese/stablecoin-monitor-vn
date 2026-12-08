@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+numpy
+requests
+scikit-learn
+httpx
+matplotlib
+streamlit

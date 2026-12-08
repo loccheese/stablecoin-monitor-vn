@@ -1,0 +1,7 @@
+# Render Blueprint: New > Blueprint > chọn repo này là Render tự dựng theo file này
+services:
+  - type: web
+    name: stablecoin-monitor
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/coins

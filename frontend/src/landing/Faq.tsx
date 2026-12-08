@@ -1,0 +1,24 @@
+const FAQ = [
+  ['Stablecoin là gì?', 'Là token được thiết kế để luôn giữ giá 1 đô la (hoặc 1 euro), nhờ tài sản dự trữ phía sau hoặc một cơ chế thuật toán.'],
+  ['Depeg là gì?', 'Là khi giá rời xa mức neo. App coi giá lệch từ 1% trở lên, ví dụ dưới $0,99, là depeg.'],
+  ['Theo dõi và Báo động khác nhau thế nào?', 'Theo dõi: một trong hai mô hình thấy ngày đó bất thường. Báo động: cả hai cùng thấy.'],
+  ['Báo động có nghĩa là nên bán ngay?', 'Không. Đó là tín hiệu để kiểm tra thêm, như tin tức hay báo cáo dự trữ của bên phát hành. Đây không phải lời khuyên tài chính.'],
+  ['Vì sao có sự kiện mô hình không phát hiện?', 'Mô hình chạy trên giá chốt mỗi ngày. Cú rơi bắt đầu và hồi lại trong cùng một ngày có thể không kịp hiện trên dữ liệu ngày.'],
+  ['Dữ liệu cập nhật bao lâu một lần?', 'Giá trực tiếp từ CoinGecko mỗi phút. Cảnh báo dựa trên dữ liệu ngày của DefiLlama.'],
+]
+
+export default function Faq() {
+  return (
+    <section className="ld-sec ld-faq">
+      <h2>Câu hỏi thường gặp</h2>
+      <div className="ld-faq-list">
+        {FAQ.map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}<i aria-hidden="true" /></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

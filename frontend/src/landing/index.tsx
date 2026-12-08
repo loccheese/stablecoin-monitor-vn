@@ -3,12 +3,11 @@ import { fetchLogos } from '../api'
 import { EVENTS } from '../content'
 import { attachTilt } from './tilt'
 import type { Coin, Live } from '../api'
-import LiveSection, { quotesBySymbol } from './Live'
+import { quotesBySymbol } from './Live'
 import './landing.css'
 import Nav from './Nav'
 import Hero from './Hero'
 import Record from './Record'
-import Process from './Process'
 import Tools from './Tools'
 import Faq from './Faq'
 import Footer from './Footer'
@@ -25,10 +24,8 @@ export default function Landing({ themeButton, coins, live }: { themeButton: Rea
     <div className="ld" ref={root}>
       <Nav themeButton={themeButton} />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <LiveSection quotes={quotes} />
+        <Hero coins={coins} quotes={quotes} />
         <Record quotes={quotes} logos={logos} />
-        <Process />
         <Tools quotes={quotes} />
         <Faq />
       </main>

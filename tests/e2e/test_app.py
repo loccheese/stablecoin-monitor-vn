@@ -32,7 +32,7 @@ def test_landing_cta_opens_overview(page: Page):
 def test_landing_nine_events_link_to_their_timeline(page: Page):
     page.goto("/#/")
     section = page.locator("section", has=page.get_by_role("heading", name="Kiểm thử trên 9 sự kiện depeg lịch sử"))
-    expect(section.get_by_role("listitem")).to_have_count(9)
+    expect(section.get_by_role("row")).to_have_count(10)  # tiêu đề + 9 vụ
     section.get_by_role("link", name=re.compile(r"^\S*\s*UST\b")).click()
     expect(page).to_have_url(re.compile(r"#/replay/"))
 
@@ -45,20 +45,21 @@ def test_faq_answer_opens(page: Page):
     expect(answer).to_be_visible()
 
 
-def test_live_strip_labels_peg_state(page: Page):
+def test_hero_market_labels_peg_state(page: Page):
     page.route("**/api/coins", json_route(COINS))
     page.route("**/api/live", json_route(live(USDT=1.0003, USDC=0.9998, USDe=0.994)))
     page.goto("/#/")
-    strip = page.locator("div", has=page.get_by_text("Giá trực tiếp, cập nhật mỗi phút")).last
-    expect(strip.get_by_role("link", name=re.compile("USDT"))).to_contain_text("Giữ peg")
-    expect(strip.get_by_role("link", name=re.compile("USDe"))).to_contain_text("Lệch peg")  # lệch 0,6% ≥ 0,5%
+    market = page.get_by_role("region", name="Giá trực tiếp")
+    expect(market.get_by_role("row", name=re.compile("USDT"))).to_contain_text("Giữ peg")
+    expect(market.get_by_role("row", name=re.compile("USDe"))).to_contain_text("Lệch peg")  # lệch 0,6% ≥ 0,5%
 
 
-def test_live_strip_hidden_without_prices(page: Page):
+def test_hero_market_falls_back_to_daily_price(page: Page):
+    page.route("**/api/coins", json_route(COINS))
     page.route("**/api/live", json_route({}))
     page.goto("/#/")
-    expect(page.get_by_role("heading", level=1)).to_be_visible()
-    expect(page.get_by_text("Giá trực tiếp, cập nhật mỗi phút")).to_have_count(0)
+    market = page.get_by_role("region", name="Giá chốt ngày")
+    expect(market.get_by_role("row", name=re.compile("USDC"))).to_contain_text("Giữ peg")
 
 
 def test_vnd_calculator_uses_vcb_rate(page: Page):

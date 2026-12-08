@@ -53,6 +53,7 @@ export function downloadCsv(name: string, header: string[], rows: unknown[][]) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 export const fetchCoin = (id: number) => get<CoinDetail>(`/api/coins/${id}`)
+export const fetchLogos = (ids: number[]) => get<Record<string, string>>(`/api/logos?ids=${ids.join(',')}`)
 export type Contract = { chain: string; address: string; url: string | null }
 export const fetchContracts = (id: number) => get<Contract[]>(`/api/coins/${id}/contracts`)
 

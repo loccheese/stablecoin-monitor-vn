@@ -106,3 +106,12 @@ assert c.get("/api/coins/2/contracts").json() == []  # CoinGecko lỗi: trả r�
 data._get, data.OFFLINE = real_get, True
 assert data.contracts("tether") == []  # offline không gọi mạng
 print("contracts ok")
+
+# Logo theo id DefiLlama: map sang gecko_id, bỏ đồng không có logo, id rác bị lọc, lỗi nguồn thì rỗng
+import api as _api
+_api.all_coins = lambda: [{"id": 3, "gecko_id": "terrausd"}, {"id": 210, "gecko_id": "elixir-deusd"}, {"id": 9, "gecko_id": None}]
+_api.coin_images = lambda g: {"terrausd": "https://x/ust.png"} if "terrausd" in g else {}
+assert c.get("/api/logos?ids=3,210,9,abc").json() == {"3": "https://x/ust.png"}
+_api.coin_images = lambda g: (_ for _ in ()).throw(RuntimeError("429"))
+assert c.get("/api/logos?ids=3").json() == {}
+print("logos ok")

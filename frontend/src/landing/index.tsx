@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { fetchLogos } from '../api'
+import { EVENTS } from '../content'
 import { attachTilt } from './tilt'
 import type { Coin, Live } from '../api'
 import LiveSection, { quotesBySymbol } from './Live'
@@ -16,6 +18,8 @@ export { default as Mark } from './Mark'
 export default function Landing({ themeButton, coins, live }: { themeButton: ReactNode; coins: Coin[]; live: Live }) {
   const quotes = useMemo(() => quotesBySymbol(coins, live), [coins, live])
   const root = useRef<HTMLDivElement>(null)
+  const [logos, setLogos] = useState<Record<string, string>>({})
+  useEffect(() => { fetchLogos(EVENTS.map((e) => e.coin)).then(setLogos, () => {}) }, []) // logo đồng đã sụp (UST, USDR…) không có trong giá trực tiếp
   useEffect(() => attachTilt(root.current!), [])
   return (
     <div className="ld" ref={root}>
@@ -23,7 +27,7 @@ export default function Landing({ themeButton, coins, live }: { themeButton: Rea
       <main id="main" tabIndex={-1}>
         <Hero />
         <LiveSection quotes={quotes} />
-        <Record quotes={quotes} />
+        <Record quotes={quotes} logos={logos} />
         <Process />
         <Tools quotes={quotes} />
         <Faq />

@@ -122,6 +122,17 @@ def coin_contracts(coin_id: int):
 
 
 
+@app.get("/api/logos")
+def logos(ids: str = Query("", max_length=500)):
+    """Logo theo id DefiLlama, kể cả đồng đã sụp không còn trong top 15 (UST, USDR…). Nguồn phụ: lỗi thì trả rỗng."""
+    want = {int(x) for x in ids.split(",") if x.strip().isdigit()}
+    try:
+        gecko = {c["id"]: c["gecko_id"] for c in all_coins() if c["id"] in want and c.get("gecko_id")}
+        imgs = coin_images(list(gecko.values()))
+    except Exception:  # noqa: BLE001
+        return {}
+    return {i: imgs[g] for i, g in gecko.items() if g in imgs}
+
 @app.get("/api/health")
 def health():
     """Chẩn đoán nguồn dữ liệu khi deploy: có key CoinGecko không (không in key) và CoinGecko trả lời gì."""

@@ -59,18 +59,6 @@ Không có mạng? Chạy backend bằng dữ liệu USDC có sẵn (dòng thờ
 
 Kiểm tra: `python test_detect.py` và `python test_api.py`.
 
-## Đưa lên mạng (Render, miễn phí)
-
-Backend phục vụ luôn giao diện đã build, nên chỉ cần **một** dịch vụ và một link.
-`Dockerfile` build React rồi chạy FastAPI; `render.yaml` khai báo dịch vụ cho Render.
-
-1. Đẩy code lên một repo GitHub (`.gitignore` đã loại `node_modules`, `dist`).
-2. Trên [render.com](https://render.com): đăng nhập bằng GitHub → **New → Blueprint** → chọn repo → **Apply**.
-3. Đợi build xong (5–10 phút). Link có dạng `https://stablecoin-monitor.onrender.com`.
-
-Lưu ý gói miễn phí: dịch vụ ngủ sau 15 phút không ai vào, lượt mở đầu tiên sau đó mất khoảng 1 phút để thức dậy.
-CoinGecko hoặc Vietcombank có thể chặn IP máy chủ nước ngoài; khi đó app tự ẩn giá trực tiếp và cho nhập tỷ giá tay.
-
 ## Cấu trúc
 | File | Vai trò |
 |---|---|

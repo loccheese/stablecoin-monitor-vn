@@ -123,19 +123,6 @@
 /* câu tuyên bố và số liệu */
 
 /* FAQ: tiêu đề bên trái, danh sách gập/mở bên phải */
-.ld-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 48px; align-items: start; interpolate-size: allow-keywords; }
-.ld-faq-list details { border-top: 1px solid var(--rule); }
-.ld-faq-list details:last-child { border-bottom: 1px solid var(--rule); }
-.ld-faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 12px 0; font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; }
-.ld-faq-list summary::-webkit-details-marker { display: none; }
-.ld-faq-list summary:focus-visible { outline: 2px solid var(--good); outline-offset: 4px; border-radius: 6px; }
-.ld-faq-list summary i { position: relative; flex: none; width: 14px; height: 14px; }
-.ld-faq-list summary i::before, .ld-faq-list summary i::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: var(--muted); transition: transform .25s var(--enter); }
-.ld-faq-list summary i::after { transform: rotate(90deg); }
-.ld-faq-list details[open] summary i::after { transform: rotate(0deg); } /* dấu cộng thành dấu trừ */
-.ld-faq-list details p { margin: 0; padding: 0 32px 20px 0; color: var(--muted); max-width: 60ch; line-height: 1.6; }
-.ld-faq-list details::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--enter), content-visibility .3s allow-discrete; }
-.ld-faq-list details[open]::details-content { block-size: auto; }
 
 /* chân trang: chữ lớn */
 
@@ -144,7 +131,6 @@
 .ld-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
 @media (max-width: 900px) {
-  .ld-faq { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   }
 @media (max-width: 640px) {
   .ld-menu { display: grid; }
@@ -159,7 +145,7 @@
   .ld-use .ld-tile { animation: ld-unfold linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ld-faq-list details::details-content, .ld-sheet { transition: none; }
+  .ld-sheet { transition: none; }
 }
 
 /* logo coin nhỏ */
@@ -299,3 +285,4 @@
   .ld-rec-table .ld-rec-what { display: none; }
   .ld-rec-big { margin-top: 20px; }
 }
+@media (max-width: 640px) { .ld-nav { padding-inline: 16px; } .ld-nav .sm-brand { white-space: nowrap; } .ld-nav-end { gap: 6px; } } /* thêm nút Hỏi đáp: tên app vẫn trên một dòng */

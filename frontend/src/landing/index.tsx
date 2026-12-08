@@ -9,7 +9,6 @@ import Nav from './Nav'
 import Hero from './Hero'
 import Record from './Record'
 import Tools from './Tools'
-import Faq from './Faq'
 import Footer from './Footer'
 
 export { default as Mark } from './Mark'
@@ -27,7 +26,6 @@ export default function Landing({ themeButton, coins, live }: { themeButton: Rea
         <Hero coins={coins} quotes={quotes} />
         <Record quotes={quotes} logos={logos} />
         <Tools quotes={quotes} />
-        <Faq />
       </main>
       <Footer />
     </div>

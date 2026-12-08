@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import Landing, { Mark } from './landing/index'
 import Avatar from './Avatar'
+import Help from './Help'
 import {
   LEVELS, downloadCsv, fetchVcb, fmtNum, groupLive, parseAmount, fetchCoin, fetchCoins, fetchContracts, fetchEur, fetchOverview, devOf, symOf, groupSignals, signedDev, fmtDate, isDepeg, fmtPct, fmtPrice, fmtSupply, fmtVnd,
   fetchLive, type Coin, type Contract, type CoinDetail, type Day, type Level, type Live, type LiveRow, type Mechanism, type OverviewRow, type Vcb,
@@ -858,6 +859,7 @@ export default function App() {
                 Tải CSV
               </button>
             )}
+            <Help />
             {themeButton}
           </div>
           {route.page === 'replays' && (

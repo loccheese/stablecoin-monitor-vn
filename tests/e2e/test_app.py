@@ -37,12 +37,17 @@ def test_landing_nine_events_link_to_their_timeline(page: Page):
     expect(page).to_have_url(re.compile(r"#/replay/"))
 
 
-def test_faq_answer_opens(page: Page):
-    page.goto("/#/")
-    answer = page.get_by_text("App coi giá lệch từ 1%")
+def test_help_panel_opens_answer_and_closes(page: Page):
+    page.goto("/#/tong-quan")
+    page.get_by_role("button", name="Hỏi đáp").click()
+    panel = page.get_by_role("dialog", name="Hỏi đáp")
+    answer = panel.get_by_text("App coi giá lệch từ 1%")
     expect(answer).to_be_hidden()
-    page.get_by_text("Depeg là gì?").click()
+    panel.get_by_text("Depeg là gì?").click()
     expect(answer).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(panel).to_be_hidden()
+    expect(page.get_by_role("button", name="Hỏi đáp")).to_be_focused()  # focus quay về nút
 
 
 def test_hero_market_labels_peg_state(page: Page):

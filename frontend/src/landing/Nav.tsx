@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import Mark from './Mark'
+import Help from '../Help'
 
 const LINKS = [['#/tong-quan', 'Bảng theo dõi'], ['#/replay', 'Dòng thời gian'], ['#/eur', 'Neo EUR']]
 
@@ -24,6 +25,7 @@ export default function Nav({ themeButton }: { themeButton: ReactNode }) {
         {LINKS.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
       </nav>
       <div className="ld-nav-end">
+        <Help />
         {themeButton}
         <a className="ld-btn ld-btn-sm" href="#/tong-quan">Mở bảng theo dõi</a>
         <button type="button" className="sm-round ld-menu" aria-expanded={open} aria-controls="ld-sheet" aria-label={open ? 'Đóng menu' : 'Mở menu'} onClick={() => setOpen(!open)}>

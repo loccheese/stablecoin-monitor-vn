@@ -57,7 +57,7 @@ Không có mạng? Chạy backend bằng dữ liệu USDC có sẵn (dòng thờ
 - Windows PowerShell: `$env:OFFLINE="1"; python -m uvicorn api:app`
 - macOS/Linux: `OFFLINE=1 python -m uvicorn api:app`
 
-Kiểm tra: `python test_detect.py` và `python test_api.py`.
+Kiểm tra: `python test_detect.py` và `python test_api.py`. Giao diện (Playwright): `pytest tests/e2e`, cách cài xem đầu file `tests/e2e/conftest.py`.
 
 ## Cấu trúc
 | File | Vai trò |
